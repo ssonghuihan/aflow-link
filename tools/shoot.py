@@ -69,6 +69,8 @@ def main():
         )
         page.screenshot(path=str(SHOTS / "mobile-390x844.png"))
         page.screenshot(path=str(SHOTS / "mobile-390x844-full.png"), full_page=True)
+        # 전체 채널(카테고리 포함) 전체 길이 스크린샷
+        page.screenshot(path=str(SHOTS / "mobile-390x844-all.png"), full_page=True)
         report["mobile_390x844"] = info
         report["console_errors"] = errors
 

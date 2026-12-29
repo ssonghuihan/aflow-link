@@ -11,33 +11,83 @@
 | `og.png` | 공유 카드 이미지 1200×630 (OG/Twitter) |
 | `og.html` | `og.png` 원본 소스 (1200×630 렌더용) |
 | `tools/shoot.py` | 모바일/데스크톱 스크린샷·검증·OG 이미지 재생성 스크립트 |
-| `screenshots/` | 렌더 검증 스크린샷 (`mobile-390x844.png` 등) |
-| `deploy.sh` | GitHub Pages 배포 스크립트 (GitHub 연결이 살아 있을 때만 동작) |
+| `tools/check_urls.sh` + `tools/urls.tsv` | 채널 URL HTTP 상태·제목 일괄 점검 스크립트 |
+| `screenshots/` | 렌더 검증 스크린샷 (`mobile-390x844-all.png` = 전체 채널 길이 캡처) |
+| `deploy.sh` | GitHub Pages 배포 스크립트 |
 
-## 연결된 링크 (검증 완료)
+## 연결된 링크 (2026-12-30 실검증 — 실제 열리는 운영 채널만)
 
-| 구분 | 이름 | URL |
-|---|---|---|
-| 강조 | 📺 오늘의 온기 (유튜브 쇼츠) | https://www.youtube.com/@warmthtoday |
-| 강조 | 🏢 애드 온 스튜디오 (아파트 광고 견적 · AI 광고영상) | https://ssonghuihan.github.io/adon-studio/ |
-| 보조 | 📝 머니로그 (티스토리) | https://lhous.tistory.com |
-| 보조 | 📢 애드 온 (티스토리) | https://lhousad.tistory.com |
-| 문의 | 📞 전화 문의 | tel:1551-0541 (에이플로우 대표번호 1551-0541) |
+### 상단 대표 카드 (featured)
+| 이름 | URL |
+|---|---|
+| 📺 오늘의 온기 (유튜브 쇼츠) | https://www.youtube.com/@warmthtoday |
+| 🏢 애드 온 스튜디오 (아파트 광고 견적 · AI 광고영상) | https://ssonghuihan.github.io/adon-studio/ |
 
-푸터: `에이플로우(AFLOW) · 1551-0541`
+### 🎬 유튜브 (4)
+| 이름 | URL |
+|---|---|
+| Seoul Jazz Dabang | https://www.youtube.com/@seouljazzdabang |
+| 역사 한 스푼 · hanspoonhistory | https://www.youtube.com/@hanspoonhistory |
+| 역사 한 스푼 · historyonespoon | https://www.youtube.com/@historyonespoon |
+| SSONGHUI STUDIO | https://www.youtube.com/@ssonghui_studio |
+
+### 📝 블로그 (4)
+| 이름 | URL |
+|---|---|
+| 역사 한 스푼 (네이버 블로그) | https://blog.naver.com/sssonghui |
+| 머니로그 (티스토리) | https://lhous.tistory.com |
+| 애드 온 (티스토리) | https://lhousad.tistory.com |
+| 오인가족 이야기 (티스토리) | https://05in.tistory.com |
+
+### 🏢 사업 · 쇼핑몰 (3)
+| 이름 | URL |
+|---|---|
+| 플로우픽 (카페24) | https://ssonghui001.cafe24.com |
+| 애드 온 스튜디오 (카페24) | https://ssonghui001.cafe24.com/shop2/ |
+| 애드 온 스튜디오 (대체 주소 · Cloudflare Pages) | https://adon-studio.pages.dev |
+
+### 📱 SNS (6)
+| 이름 | URL |
+|---|---|
+| 인스타그램 @theplusw | https://www.instagram.com/theplusw/ |
+| 인스타그램 @must_song | https://www.instagram.com/must_song/ |
+| 스레드 @theplusw | https://www.threads.net/@theplusw |
+| X @ssonghui_assets | https://x.com/ssonghui_assets |
+| 핀터레스트 @ssonghui_assets | https://www.pinterest.com/ssonghui_assets/ |
+| 틱톡 @ssonghui.studio | https://www.tiktok.com/@ssonghui.studio |
+
+### 🛍️ 디지털 스토어 (4)
+| 이름 | URL |
+|---|---|
+| BOOTH | https://ssonghui.booth.pm |
+| Gumroad | https://ssonghui.gumroad.com |
+| itch.io | https://ssonghui.itch.io |
+| Whop | https://whop.com/ssonghui-studio |
+
+### 📞 연락처
+전화 문의 `tel:1551-0541` (에이플로우 대표번호 1551-0541) · 푸터 `에이플로우(AFLOW) · 1551-0541`
+
+### 제외한 채널 (작업노트 `채널` 탭 24행 중 — 확인 결과 미개설·일시정지)
+| 채널 | 제외 이유 (2026-12-30 확인) |
+|---|---|
+| 인스타그램 @lhouslife | embed 페이지가 비존재 핸들 대조군과 동일한 빈 셸 — 계정 없음/일시정지 |
+| Pinkoi store/ssonghui | HTTP 403 + 브라우저 Cloudflare 사람 확인 미통과, 시트 상태 "입점 심사 중" |
+| Etsy shop/SsonghuiStudio | 샵은 열리지만 "No items listed at this time" · 0 sales — 상품 0개 개설 대기 |
 
 ## 링크 추가·수정 방법 (한 줄만 추가)
 
-`index.html` 아래쪽 `<script>` 안의 `HUB.links` 배열에 객체 **한 줄**을 추가하면 화면이 자동으로 그려집니다.
+`index.html` 아래쪽 `<script>` 안의 `HUB` 객체를 고칩니다.
+
+- 상단 대표 카드: `HUB.featured` 배열에 객체 한 줄
+- 카테고리 채널: `HUB.groups` 안 해당 카테고리의 `links` 배열에 한 줄
 
 ```js
-{ id:'instagram', slot:'list', accent:'neutral', icon:'arrow', kicker:'인스타그램', title:'@계정명', desc:'한 줄 소개', href:'https://www.instagram.com/계정명' },
+{ id:'instagram', icon:'instagram', title:'인스타그램 @계정명', desc:'한 줄 소개', href:'https://www.instagram.com/계정명' },
 ```
 
-- `slot`: `'featured'`(상단 강조 카드) 또는 `'list'`(보조 카드)
-- `accent`: `'warm'`(주황) · `'blue'`(파랑) · `'neutral'`(회색) — `featured`에서만 색이 적용됩니다
-- `icon`: `youtube` `building` `pen` `megaphone` `phone` `arrow`
-- 전화번호 변경: 같은 배열 아래 `HUB.call.number` / `href`, 푸터는 `HUB.footer`
+- `icon`: `youtube` `building` `pen` `megaphone` `phone` `arrow` `globe` `instagram` `threads` `x` `pinterest` `tiktok` `store`
+- `accent`: `'warm'`(주황) · `'blue'`(파랑) — `featured` 에서만 적용
+- 전화번호 변경: `HUB.call.number` / `href`, 푸터는 `HUB.footer`
 - 배포 주소가 바뀌면: `HUB.siteUrl` + `<head>`의 `canonical` · `og:url` · `og:image` · `twitter:image`
 
 ## 로컬 미리보기
@@ -59,13 +109,24 @@ bash work/aflow-link-hub/deploy.sh
 ```
 
 스크립트가 하는 일:
-1. `gh auth status` / `gh api user` 로 인증 확인 (없으면 즉시 중단)
+1. `gh api user` 로 인증 확인 (없으면 즉시 중단)
 2. `ssonghuihan/aflow-link` 리포지토리 생성(없을 때만) 후 `main` 브랜치 push
 3. GitHub Pages 활성화(`main` / `/`) → 몇 분 뒤 `https://ssonghuihan.github.io/aflow-link/` 공개
+
+> ⚠️ **2026-12-30 확인된 제약**: Pickle GitHub 연결 토큰은 GitHub App 설치 토큰이라
+> `POST /user/repos`·GraphQL `createRepository` 가 `403 Resource not accessible by integration` 로 막힙니다.
+> 새 리포지토리는 송희 님이 https://github.com/new 에서 `aflow-link` · Public · README 없이 1회 만들어 주면
+> (그리고 Pickle GitHub 앱이 그 리포지토리에 접근하도록 해 주면) `deploy.sh` 가 push·Pages 활성화를 이어서 합니다.
 
 배포 뒤 확인:
 - `https://ssonghuihan.github.io/aflow-link/` 이 200 인지
 - `https://ssonghuihan.github.io/aflow-link/og.png` 이 200 인지
+
+## URL 점검
+
+```bash
+bash work/aflow-link-hub/tools/check_urls.sh < work/aflow-link-hub/tools/urls.tsv
+```
 
 ## 스크린샷·OG 재생성
 
