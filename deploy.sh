@@ -1,0 +1,61 @@
+#!/usr/bin/env bash
+# 에이플로우(AFLOW) 링크 허브 → GitHub Pages 배포
+#   대상: https://ssonghuihan.github.io/aflow-link/  (새 리포지토리 aflow-link)
+#   ⚠️ 기존 ssonghuihan/adon-studio 는 절대 건드리지 않습니다.
+set -euo pipefail
+
+OWNER="ssonghuihan"
+REPO="aflow-link"
+DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+cd "$DIR"
+
+if [ "$REPO" = "adon-studio" ]; then
+  echo "[중단] adon-studio 는 배포 대상이 아닙니다." >&2
+  exit 1
+fi
+
+# 1) GitHub 인증 확인 (Pickle GitHub 연결 또는 gh auth login)
+if ! command -v gh >/dev/null 2>&1; then
+  echo "[중단] gh CLI 가 없습니다." >&2
+  exit 1
+fi
+if ! gh api user --jq .login >/dev/null 2>&1; then
+  echo "[중단] GitHub 연결이 없습니다. Pickle 앱에서 GitHub 를 연결하거나 gh auth login 후 다시 실행하세요." >&2
+  exit 1
+fi
+echo "[1/4] GitHub 인증 확인 완료: $(gh api user --jq .login)"
+
+# 2) git 저장소 준비
+if [ ! -d .git ]; then
+  git init -b main >/dev/null
+fi
+if ! git remote get-url origin >/dev/null 2>&1; then
+  git remote add origin "https://github.com/$OWNER/$REPO.git"
+fi
+git add -A
+if ! git diff --cached --quiet; then
+  git -c user.name="$OWNER" -c user.email="$OWNER@users.noreply.github.com" commit -m "에이플로우 링크 허브 배포" >/dev/null
+fi
+
+# 3) 리포지토리 생성(없을 때만) + push
+if ! gh repo view "$OWNER/$REPO" >/dev/null 2>&1; then
+  echo "[2/4] 새 리포지토리 생성: $OWNER/$REPO (public)"
+  gh repo create "$OWNER/$REPO" --public --description "에이플로우(AFLOW) 공식 링크 허브" --source=. --remote=origin --push
+else
+  echo "[2/4] 기존 리포지토리 사용: $OWNER/$REPO"
+  git push -u origin main
+fi
+
+# 4) GitHub Pages 활성화 (main / root) — 이미 켜져 있으면 그대로 둠
+if gh api "repos/$OWNER/$REPO/pages" >/dev/null 2>&1; then
+  echo "[3/4] GitHub Pages 이미 활성화됨"
+else
+  echo "[3/4] GitHub Pages 활성화 요청 (main / /)"
+  gh api -X POST "repos/$OWNER/$REPO/pages" \
+    -f "source[branch]=main" -f "source[path]=/" >/dev/null || \
+  echo "  (Pages API 응답 없음 — GitHub 웹 Settings → Pages 에서 main / root 를 직접 선택하세요)"
+fi
+
+echo "[4/4] 완료. 1~3분 뒤 확인:"
+echo "  https://$OWNER.github.io/$REPO/"
+echo "  https://$OWNER.github.io/$REPO/og.png"
