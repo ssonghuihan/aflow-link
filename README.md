@@ -114,9 +114,12 @@ bash work/aflow-link-hub/deploy.sh
 3. GitHub Pages 활성화(`main` / `/`) → 몇 분 뒤 `https://ssonghuihan.github.io/aflow-link/` 공개
 
 > ⚠️ **2026-12-30 확인된 제약**: Pickle GitHub 연결 토큰은 GitHub App 설치 토큰이라
-> `POST /user/repos`·GraphQL `createRepository` 가 `403 Resource not accessible by integration` 로 막힙니다.
-> 새 리포지토리는 송희 님이 https://github.com/new 에서 `aflow-link` · Public · README 없이 1회 만들어 주면
-> (그리고 Pickle GitHub 앱이 그 리포지토리에 접근하도록 해 주면) `deploy.sh` 가 push·Pages 활성화를 이어서 합니다.
+> `POST /user/repos`·GraphQL `createRepository`(저장소 생성)와 `POST /repos/.../pages`(Pages 활성화)가
+> `403 Resource not accessible by integration`으로 막힙니다. `workflows` 파일 푸시도 거부됩니다.
+> → 저장소 `aflow-link`를 송희 님이 https://github.com/new 에서 1회 만들고, Pages는 저장소
+> Settings → Pages → Source: Deploy from a branch → `main` / `/ (root)` → Save 로 1회 켜 주시면 해결됩니다.
+> **2026-12-30 09:04 KST 배포 완료** — `https://ssonghuihan.github.io/aflow-link/` (Pages `built`, main `285a812`).
+> 이후 콘텐츠 수정은 `git push`만 하면 자동 재빌드됩니다.
 
 배포 뒤 확인:
 - `https://ssonghuihan.github.io/aflow-link/` 이 200 인지

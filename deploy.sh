@@ -57,8 +57,14 @@ if gh api "repos/$OWNER/$REPO/pages" >/dev/null 2>&1; then
 else
   echo "[3/4] GitHub Pages 활성화 요청 (main / /)"
   gh api -X POST "repos/$OWNER/$REPO/pages" \
-    -f "source[branch]=main" -f "source[path]=/" >/dev/null || \
-  echo "  (Pages API 응답 없음 — GitHub 웹 Settings → Pages 에서 main / root 를 직접 선택하세요)"
+    -f "source[branch]=main" -f "source[path]=/" >/dev/null 2>&1 || true
+  if gh api "repos/$OWNER/$REPO/pages" >/dev/null 2>&1; then
+    echo "  GitHub Pages 활성화 완료"
+  else
+    echo "  [안내] Pickle GitHub 앱 토큰에는 Pages 권한이 없어 API로 켜지 못했습니다(403)." >&2
+    echo "  → 브라우저에서 https://github.com/$OWNER/$REPO/settings/pages 를 열어" >&2
+    echo "     Build and deployment → Source: 'Deploy from a branch' → Branch: main · / (root) → Save" >&2
+  fi
 fi
 
 echo "[4/4] 완료. 1~3분 뒤 확인:"
